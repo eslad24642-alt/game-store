@@ -16,7 +16,7 @@ async function load() {
   $("pbox").innerHTML = `<div class="pg"><div class="pimg">${p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : esc(p.name.slice(0, 2).toUpperCase())}</div>
   <div><h1>${esc(p.name)}</h1>${p.category ? `<span class="pcat">${esc(p.category)}</span>` : ""}<p class="pprice">${money(p.price)}</p>
   ${p.description ? `<p class="pdesc">${esc(p.description)}</p>` : ""}
-  ${p.in_stock ? `<button class="btn" id="add">أضف للسلة</button> <a class="btn ghost" href="index.html">اتمم الطلب من السلة</a>` : `<p class="muted">غير متاح حاليا</p>`}</div></div>`;
+  ${p.in_stock ? `<button class="btn" id="add">أضف للسلة</button> <a class="btn ghost" href="cart.html">اتمم الطلب من السلة</a>` : `<p class="muted">غير متاح حاليا</p>`}</div></div>`;
   if ($("add")) $("add").onclick = () => { const it = cart.find(i => i.id === p.id); it ? it.qty++ : cart.push({ id: p.id, qty: 1 }); saveCart(); toast("اتضاف للسلة"); };
 }
 saveCart(); load();
