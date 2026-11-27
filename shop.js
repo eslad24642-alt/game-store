@@ -28,3 +28,24 @@ async function load() {
   if (location.hash === "#cart") location.replace("cart.html");
 }
 $("q").oninput = render; $("cat").onchange = render;
+
+$("cartBtn").onclick = () => { location.href = "cart.html"; };
+function showAuth(mode = "in") {
+  openModal(`<h3>${mode === "in" ? "تسجيل الدخول" : "حساب جديد"}</h3>${mode === "up" ? '<label>الاسم</label><input id="an">' : ""}<label>الإيميل</label><input id="ae" type="email"><label>كلمة السر</label><input id="ap" type="password"><button class="btn block" id="go">${mode === "in" ? "دخول" : "إنشاء حساب"}</button><p class="err" id="aerr"></p><button class="link" id="sw">${mode === "in" ? "معندكش حساب؟ سجل" : "عندك حساب؟ ادخل"}</button>`);
+  $("sw").onclick = () => showAuth(mode === "in" ? "up" : "in");
+  $("go").onclick = async () => {
+    const email = $("ae").value.trim(), password = $("ap").value;
+    const r = mode === "in" ? await sb.auth.signInWithPassword({ email, password }) : await sb.auth.signUp({ email, password, options: { data: { name: $("an")?.value || "" } } });
+    if (r.error) { $("aerr").textContent = r.error.message; return; }
+    if (mode === "up" && !r.data.session) { openModal("<h3>تم ✅</h3><p>بعتنالك إيميل تأكيد، افتحه وأكد الحساب وبعدين ادخل.</p>"); return; }
+    closeModal();
+  };
+}
+async function refreshUser() {
+  const { data } = await sb.auth.getSession(); user = data.session?.user ?? null;
+  $("userBtn").textContent = user ? "خروج" : "دخول";
+  if (user) { const { data: a } = await sb.rpc("is_admin"); $("adminLink").hidden = !a; } else $("adminLink").hidden = true;
+}
+$("userBtn").onclick = async () => { if (user) { await sb.auth.signOut(); } else showAuth(); };
+sb.auth.onAuthStateChange(() => refreshUser());
+saveCart(); load(); refreshUser();
