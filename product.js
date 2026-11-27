@@ -14,9 +14,11 @@ async function load() {
   if (error || !p) { $("pbox").innerHTML = '<p class="muted">المنتج مش موجود.</p>'; return; }
   document.title = p.name + " | " + S.name;
   $("pbox").innerHTML = `<div class="pg"><div class="pimg">${p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : esc(p.name.slice(0, 2).toUpperCase())}</div>
-  <div><h1>${esc(p.name)}</h1>${p.category ? `<span class="pcat">${esc(p.category)}</span>` : ""}<p class="pprice">${money(p.price)}</p>
+  <div><div class="ptop"><h1>${esc(p.name)}</h1><button class="heart" id="heart" aria-label="مفضلة">♡</button></div>${p.category ? `<span class="pcat">${esc(p.category)}</span>` : ""}<p class="pprice">${money(p.price)}</p>
   ${p.description ? `<p class="pdesc">${esc(p.description)}</p>` : ""}
   ${p.in_stock ? `<button class="btn" id="add">أضف للسلة</button> <a class="btn ghost" href="cart.html">اتمم الطلب من السلة</a>` : `<p class="muted">غير متاح حاليا</p>`}</div></div>`;
   if ($("add")) $("add").onclick = () => { const it = cart.find(i => i.id === p.id); it ? it.qty++ : cart.push({ id: p.id, qty: 1 }); saveCart(); toast("اتضاف للسلة"); };
 }
-saveCart(); load();
+let fav = JSON.parse(localStorage.getItem("fav") || "[]");
+function favUI(id) { $("favCount").textContent = fav.length; const h = $("heart"); if (h) { const on = fav.includes(id); h.classList.toggle("on", on); h.textContent = on ? "♥" : "♡"; } }
+saveCart(); load().then(() => { const id = new URLSearchParams(location.search).get("id"); favUI(id); if ($("heart")) $("heart").onclick = () => { fav = fav.includes(id) ? fav.filter(x => x !== id) : [...fav, id]; localStorage.setItem("fav", JSON.stringify(fav)); favUI(id); toast(fav.includes(id) ? "اتضاف للمفضلة" : "اتشال من المفضلة"); }; });
