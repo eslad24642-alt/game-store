@@ -16,7 +16,7 @@ function saveCart() { localStorage.setItem("cart", JSON.stringify(cart)); $("car
 function render() {
   const q = $("q").value.trim().toLowerCase(), c = $("cat").value;
   const list = products.filter(p => (!c || p.category === c) && (!q || p.name.toLowerCase().includes(q)));
-  $("grid").innerHTML = list.length ? list.map(p => `<div class="card prod ${p.in_stock ? "" : "oos"}"><div class="ph">${p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : esc(p.name.slice(0, 2).toUpperCase())}</div><h3>${esc(p.name)}</h3><p class="price">${money(p.price)}</p>${p.in_stock ? `<button class="btn sm" data-add="${p.id}">أضف للسلة</button>` : `<p class="muted">غير متاح</p>`}</div>`).join("") : '<p class="muted">مفيش منتجات.</p>';
+  $("grid").innerHTML = list.length ? list.map(p => `<div class="card prod ${p.in_stock ? "" : "oos"}"><a class="ph" href="product.html?id=${p.id}">${p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : esc(p.name.slice(0, 2).toUpperCase())}</a><h3><a href="product.html?id=${p.id}">${esc(p.name)}</a></h3><p class="price">${money(p.price)}</p>${p.in_stock ? `<button class="btn sm" data-add="${p.id}">أضف للسلة</button>` : `<p class="muted">غير متاح</p>`}</div>`).join("") : '<p class="muted">مفيش منتجات.</p>';
   $("grid").querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const id = b.dataset.add, it = cart.find(i => i.id === id); it ? it.qty++ : cart.push({ id, qty: 1 }); saveCart(); toast("اتضاف للسلة"); });
 }
 async function load() {
