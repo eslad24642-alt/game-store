@@ -1,4 +1,4 @@
-دconst S = window.STORE;
+const S = window.STORE;
 const sb = supabase.createClient(S.supabaseUrl, S.supabaseKey);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
