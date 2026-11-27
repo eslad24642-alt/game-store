@@ -2,12 +2,13 @@
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>اسم المتجر | متجر الألعاب الرقمي</title>
 <meta name="description" content="ألعاب، شحن رصيد، اشتراكات وخدمات رقمية بتسليم سريع ودعم مباشر.">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shop.css"><link rel="stylesheet" href="slider.css"></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shop.css"><link rel="stylesheet" href="slider.css"><link rel="stylesheet" href="theme.css"></head><body>
 <header><div class="wrap nav"><a class="logo" href="#top"><span>G</span> <b class="sn">اسم المتجر</b></a>
-<div class="hr"><button id="cartBtn" class="pill">🛒 السلة <i id="cartCount">0</i></button><button id="userBtn" class="pill">دخول</button><button id="burger" aria-label="القائمة">☰</button></div>
+<div class="hr"><a href="favorites.html" class="pill">♥<span class="fl"> المفضلة</span> <i id="favCount">0</i></a><button id="cartBtn" class="pill">🛒 السلة <i id="cartCount">0</i></button><button id="userBtn" class="pill">دخول</button><button id="burger" aria-label="القائمة">☰</button></div>
 <nav id="menu"><a href="#products">المنتجات</a><a href="#how">إزاي تطلب</a><a href="#contact">تواصل</a><a href="admin.html" id="adminLink" hidden>لوحة التحكم</a></nav></div></header>
-<section class="wrap" id="top" style="padding-bottom:0"><div class="slider" id="heroSlider"><div class="slides"><div class="slide s1"><b>عروض الألعاب</b></div><div class="slide s2"><b>شحن رصيد فوري</b></div><div class="slide s3"><b>اشتراكات وخدمات رقمية</b></div></div><div class="dots"></div></div></section>
+<section class="wrap" id="top" style="padding-bottom:0"><div class="slider" id="heroSlider"><div class="slides"><div class="slide"><img src="https://cdn.akamai.steamstatic.com/steam/apps/271590/library_hero.jpg" alt=""><div class="cap"><b class="angel">ANGEL</b><span>GTA V</span></div></div><div class="slide"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1174180/library_hero.jpg" alt=""><div class="cap"><b class="angel">ANGEL</b><span>Red Dead Redemption 2</span></div></div><div class="slide"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1245620/library_hero.jpg" alt=""><div class="cap"><b class="angel">ANGEL</b><span>Elden Ring</span></div></div></div><div class="dots"></div></div></section>
+<div id="sections"></div>
 <section id="products" class="wrap"><h2>المنتجات</h2>
 <div class="tools"><input id="q" placeholder="ابحث عن لعبتك..."><select id="cat"><option value="">كل الأقسام</option></select></div>
 <div id="grid" class="grid prods"><p class="muted">جاري التحميل...</p></div></section>
@@ -18,5 +19,5 @@
 <div id="modal" class="modal" hidden><div class="box"><button class="x" id="closeModal">✕</button><div id="modalBody"></div></div></div>
 <div id="toast" class="toast" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script><script src="shop.js"></script><script src="slider.js"></script>
+<script src="config.js"></script><script src="shop.js"></script><script src="slider.js"></script><script src="sections.js"></script>
 </body></html>
