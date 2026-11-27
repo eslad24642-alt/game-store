@@ -2,9 +2,9 @@
 .slider .slides{position:relative;height:100%}
 .slider .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s}
 .slider .slide.act{opacity:1;visibility:visible;z-index:1;transition:opacity 1.2s ease}
-.slider .slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
+.slider .slide img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;transform:scale(1)}
 .slider .slide.act img{animation:kb 6.5s ease-out both}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}
 .slider .slide:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(2,6,23,.88)),radial-gradient(ellipse at center,transparent 55%,rgba(2,6,23,.55))}
 .slider .cap{position:absolute;z-index:2;left:0;right:0;bottom:30px;text-align:center;direction:ltr}
 .slider .angel{display:block;font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(38px,11vw,76px);line-height:1.1;color:#fff}
@@ -17,5 +17,5 @@
 .slider .dots{position:absolute;z-index:3;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:8px}
 .slider .dots button{width:11px;height:11px;border-radius:50%;border:1px solid #06b6d4;background:rgba(2,6,23,.6);padding:0;cursor:pointer;transition:.3s}
 .slider .dots button.on{width:28px;border-radius:8px;background:#06b6d4;box-shadow:0 0 8px rgba(6,182,212,.7)}
-@media(min-width:601px){.slider{aspect-ratio:auto;height:clamp(280px,25vw,340px)}}
+@media(min-width:601px){.slider{aspect-ratio:auto;height:clamp(260px,22vw,440px)}}
 @media(max-width:600px){.slider{aspect-ratio:5/4}}
