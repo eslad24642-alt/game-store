@@ -12,5 +12,9 @@ const card=p=>`<div class="card prod ${p.in_stock?"":"oos"}"><a class="ph" href=
 const per=Math.ceil(all.length/secs.length)||1;
 box.innerHTML=secs.map((s,i)=>{const L=real?all.filter(p=>p.section_id===s.id):all.slice(i*per,(i+1)*per);
 return L.length?`<section class="wrap sec"><h2>${esc(s.title)}</h2><div class="srow">${L.map(card).join("")}</div></section>`:""}).join("");
+const T=document.createElement("div");T.className="tiles";const IC=["🔥","🎮","🏎️","⭐"];
+T.innerHTML=secs.map((s,i)=>{const L=real?all.filter(p=>p.section_id===s.id):all.slice(i*per,(i+1)*per);const im=L[0]&&L[0].image_url;return `<a class="tile" href="section.html?i=${i}"${im?` style="--bg:url('${esc(im)}')"`:""}><i>${IC[i%4]}</i><b>${esc(s.title)}</b></a>`}).join("");
+box.parentNode.insertBefore(T,box);
+box.querySelectorAll(".sec").forEach((e,i)=>e.id="sec"+i);
 box.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const id=b.dataset.add,it=cart.find(i=>i.id===id);it?it.qty++:cart.push({id,qty:1});saveCart();toast("اتضاف للسلة")});
 })();
